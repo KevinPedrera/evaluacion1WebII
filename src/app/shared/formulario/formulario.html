@@ -1,0 +1,103 @@
+<div class="max-w-5xl mx-auto p-8 bg-slate-100 min-h-screen">
+
+  <h1 class="text-4xl font-extrabold text-teal-700 mb-2 tracking-tight">
+    Inventario Evaluación 1
+  </h1>
+
+  <p class="text-slate-600 mb-10 text-lg">
+    Sistema básico de gestión de productos ^^
+  </p>
+
+  <div class="bg-white p-6 rounded-2xl shadow-lg border border-teal-200 mb-10">
+    <h2 class="text-xl font-bold text-teal-700 mb-4">Registrar Producto</h2>
+
+    <form (ngSubmit)="guardarProducto()" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+      <input [(ngModel)]="nuevoProducto.nombre" name="nombre" type="text"
+        placeholder="Nombre del producto" required pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+"
+        class="w-full px-4 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
+      
+        <input [(ngModel)]="nuevoProducto.precio" name="precio" type="number"
+        placeholder="Precio" required min="1"
+        class="w-full px-4 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
+
+      <input [(ngModel)]="nuevoProducto.stock" name="stock" type="number"
+        placeholder="Stock" required min="0"
+        class="w-full px-4 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
+
+      <input [(ngModel)]="nuevoProducto.categoria" name="categoria" type="text"
+        placeholder="Categoría" required pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+"
+        class="w-full px-4 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
+
+      <button type="submit"
+        class="md:col-span-4 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-lg shadow-lg shadow-teal-200 transition">
+        {{ editando ? 'Actualizar producto' : 'Registrar producto' }}
+      </button>
+
+    </form>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200">
+    <div class="p-4 bg-teal-700 text-white font-semibold text-lg">
+      Lista de Productos Registrados
+    </div>
+
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-slate-800 text-slate-100">
+        <tr>
+          <th class="p-4 font-semibold uppercase text-sm">Nombre</th>
+          <th class="p-4 font-semibold uppercase text-sm">Precio</th>
+          <th class="p-4 font-semibold uppercase text-sm">Stock</th>
+          <th class="p-4 font-semibold uppercase text-sm">Categoría</th>
+          <th class="p-4 font-semibold uppercase text-sm text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (producto of listaProductos(); track producto.id) {
+
+          <tr class="border-b border-slate-100 hover:bg-teal-50 transition">
+
+            <td class="p-4 font-medium text-slate-800">{{ producto.nombre }}</td>
+            <td class="p-4 text-slate-600">$ {{ producto.precio }}</td>
+            <td class="p-4 text-slate-600">{{ producto.stock }}</td>
+            <td class="p-4 text-slate-600">{{ producto.categoria }}</td>
+
+            <td class="p-4 text-center">
+              <div class="flex justify-center gap-4">
+
+                <button (click)="seleccionarParaEditar(producto)"
+                  class="text-teal-700 hover:text-teal-900 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" class="h-6 w-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.25 2.25 0 113.182 3.182 L7.5 19.313 3 21l1.687-4.5L16.862 3.487z" />
+                  </svg>
+                </button>
+
+                <button (click)="eliminarProducto(producto.id!)"
+                  class="text-red-600 hover:text-red-800 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" class="h-6 w-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21 c.342.052.682.106 1.022.163M4.772 5.79 a48.108 48.108 0 013.478-.397m7.5 0v-.916 c0-1.18-.91-2.167-2.09-2.243a49.255 49.255 0 00-3.32 0C9.09 2.31 8.18 3.296 8.18 4.476v.916" />
+                  </svg>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        } @empty {
+
+          <tr>
+            <td colspan="5" class="p-8 text-center text-slate-500 italic">
+              No existen productos registrados en el inventario.
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+    </table>
+  </div>
+
+</div>
